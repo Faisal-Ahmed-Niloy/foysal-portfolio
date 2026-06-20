@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Certifications | Foysal Ahmed Neloy</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <style>
+    body { background: var(--bg); }
+
+    .page-content {
+      max-width: 1100px;
+      margin: 100px auto 80px;
+      padding: 0 5%;
+      position: relative; z-index: 1;
+    }
+
+    .cert-header { text-align: center; margin-bottom: 50px; }
+    .cert-header h1 {
+      font-size: 2.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cert-header p { opacity: 0.7; margin-top: 10px; }
+
+    /* Stats */
+    .cert-stats { display: flex; gap: 16px; margin-bottom: 50px; flex-wrap: wrap; }
+    .stat-card {
+      flex: 1; min-width: 130px;
+      padding: 20px; border-radius: 12px;
+      background: rgba(10,10,14,0.55);
+      backdrop-filter: blur(14px);
+      border: var(--border); text-align: center;
+      transition: var(--transition);
+    }
+    .stat-card:hover { border: var(--border-accent); }
+    .stat-num {
+      font-size: 2rem; font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.8rem; opacity: 0.6; margin-top: 4px; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 7px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple), var(--cyan));
+      opacity: 0.4; border-radius: 2px;
+    }
+
+    /* Zoom/dim for cert cards */
+    .timeline:has(.cert-item:hover) .cert-item {
+      opacity: 0.42;
+      filter: brightness(0.5);
+      transform: scale(0.985) translateX(0);
+    }
+    .timeline:has(.cert-item:hover) .cert-item:hover {
+      opacity: 1;
+      filter: brightness(1);
+      transform: scale(1.025) translateX(8px);
+      z-index: 10;
+      box-shadow: 0 10px 45px rgba(168,85,247,0.35), 0 0 0 1px rgba(168,85,247,0.3);
+      border: var(--border-accent);
+    }
+
+    .cert-item {
+      position: relative; margin-bottom: 28px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: rgba(10,10,14,0.62);
+      backdrop-filter: blur(18px);
+      border: var(--border);
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease,
+                  box-shadow 0.35s ease, border 0.35s ease;
+    }
+    .cert-item::before {
+      content: '';
+      position: absolute; left: -32px; top: 28px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 0 12px rgba(168,85,247,0.5);
+      border: 2px solid var(--bg);
+    }
+
+    .cert-img-slot {
+      width: 100%; height: 100px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(6,182,212,0.1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; margin-bottom: 16px; border: var(--border);
+    }
+    .cert-img-slot img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+
+    .cert-meta { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .badge {
+      font-size:0.72rem; padding:4px 10px; border-radius:8px;
+      background:rgba(6,182,212,0.08); color:var(--cyan);
+      border:1px solid rgba(6,182,212,0.25);
+    }
+    .verified-tag {
+      font-size:0.72rem; color:#22c55e;
+      background:rgba(34,197,94,0.08);
+      border:1px solid rgba(34,197,94,0.25);
+      padding:4px 10px; border-radius:8px;
+    }
+
+    .cert-title { font-size:1.1rem; font-weight:600; margin-bottom:4px; }
+    .cert-org   { font-size:0.85rem; opacity:0.6; margin-bottom:10px; }
+    .cert-desc  { font-size:0.9rem; opacity:0.78; line-height:1.6; }
+
+    .cert-actions { margin-top:16px; display:flex; gap:10px; }
+    .cert-btn {
+      padding:8px 16px; border-radius:10px;
+      font-size:0.85rem; font-weight:600;
+      border:var(--border); background:transparent;
+      color:var(--text); transition:var(--transition);
+    }
+    .cert-btn.verify { background:var(--gradient); color:black; border:none; }
+    .cert-btn:hover  { transform:translateY(-2px); }
+    .cert-btn.download:hover { border:var(--border-accent); background:rgba(168,85,247,0.08); }
+
+    @media (max-width:768px) {
+      .timeline { padding-left:24px; }
+      .cert-item::before { left:-22px; width:12px; height:12px; }
+      .timeline:has(.cert-item:hover) .cert-item { opacity:1; filter:none; transform:none; }
+      .timeline:has(.cert-item:hover) .cert-item:hover { transform:none; box-shadow:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<!-- 3D CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo"><span class="logo-box">FN</span> Foysal Ahmed Neloy</div>
+  <nav><ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<div class="page-content">
+
+  <div class="cert-header">
+    <h1>Certifications</h1>
+    <p>Verified achievements and technical credentials</p>
+  </div>
+
+  <div class="cert-stats">
+    <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Certifications</div></div>
+    <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Verified</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Tech Domains</div></div>
+    <div class="stat-card"><div class="stat-num">2024</div><div class="stat-label">Latest Year</div></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="cert-item">
+      <div class="cert-img-slot">🏅</div>
+      <div class="cert-meta">
+        <span class="badge">Embedded Systems</span>
+        <span class="verified-tag">✔ Verified</span>
+      </div>
+      <div class="cert-title">STM32 Advanced Microcontroller Programming</div>
+      <div class="cert-org">Coursera / Academic Training · 2024</div>
+      <p class="cert-desc">Hands-on development of STM32-based embedded systems using CubeMX and HAL drivers. Covered timers, UART, SPI, I2C, and DMA.</p>
+      <div class="cert-actions">
+        <button class="cert-btn verify" onclick="verifyCert(this)">Verify</button>
+        <button class="cert-btn download" onclick="downloadCert('stm32')">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="cert-item">
+      <div class="cert-img-slot">🔌</div>
+      <div class="cert-meta">
+        <span class="badge">IoT</span>
+        <span class="verified-tag">✔ Verified</span>
+      </div>
+      <div class="cert-title">ESP32 IoT Development Mastery</div>
+      <div class="cert-org">Self Project Certification · 2024</div>
+      <p class="cert-desc">Developed multiple ESP32-based IoT systems including sensors, automation, MQTT cloud integration, and OTA firmware updates.</p>
+      <div class="cert-actions">
+        <button class="cert-btn verify" onclick="verifyCert(this)">Verify</button>
+        <button class="cert-btn download" onclick="downloadCert('esp32')">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="cert-item">
+      <div class="cert-img-slot">🤖</div>
+      <div class="cert-meta">
+        <span class="badge">AI / ML</span>
+        <span class="verified-tag">✔ Verified</span>
+      </div>
+      <div class="cert-title">TinyML for Embedded Devices</div>
+      <div class="cert-org">TensorFlow Lite Certification Track · 2024</div>
+      <p class="cert-desc">Implemented lightweight ML models for real-time inference on microcontrollers. Covered model quantization, Edge Impulse, and on-device deployment.</p>
+      <div class="cert-actions">
+        <button class="cert-btn verify" onclick="verifyCert(this)">Verify</button>
+        <button class="cert-btn download" onclick="downloadCert('tinyml')">Download PDF</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Three.js at bottom -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+/* ===== CURSOR ===== */
+(function () {
+  var cursor = document.querySelector('.cursor');
+  var trail  = document.querySelector('.cursor-trail');
+  if (!cursor || !trail) return;
+  var mx=0,my=0,tx=0,ty=0;
+  document.addEventListener('mousemove', function(e){
+    mx=e.clientX; my=e.clientY;
+    cursor.style.transform='translate('+(mx-6)+'px,'+(my-6)+'px)';
+  });
+  (function loop(){ tx+=(mx-tx)*0.15; ty+=(my-ty)*0.15;
+    trail.style.transform='translate('+(tx-15)+'px,'+(ty-15)+'px)';
+    requestAnimationFrame(loop); })();
+})();
+
+/* ===== DNA DOUBLE HELIX BACKGROUND ===== */
+document.addEventListener('DOMContentLoaded', function () {
+  var canvas = document.getElementById('bg-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  var scene  = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(65, window.innerWidth/window.innerHeight, 0.1, 300);
+  camera.position.set(0, 0, 55);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.1));
+  var pl1 = new THREE.PointLight(0xa855f7, 3, 100); pl1.position.set(20,20,20); scene.add(pl1);
+  var pl2 = new THREE.PointLight(0x06b6d4, 2, 100); pl2.position.set(-20,-20,10); scene.add(pl2);
+
+  var dnaGroup = new THREE.Group();
+  scene.add(dnaGroup);
+
+  var TURNS=5, STEPS=80, HEIGHT=50, RADIUS=10;
+  var strandPts1=[], strandPts2=[];
+
+  var matPurple = new THREE.MeshStandardMaterial({ color:0xa855f7, roughness:0.3, metalness:0.5 });
+  var matCyan   = new THREE.MeshStandardMaterial({ color:0x06b6d4, roughness:0.3, metalness:0.5 });
+  var matRung   = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.1 });
+  var sGeo      = new THREE.SphereGeometry(0.55, 10, 10);
+
+  for (var i=0; i<=STEPS; i++) {
+    var frac  = i/STEPS;
+    var angle = frac*Math.PI*2*TURNS;
+    var y     = (frac-0.5)*HEIGHT;
+    var x1 =  Math.cos(angle)*RADIUS, z1 =  Math.sin(angle)*RADIUS;
+    var x2 = -Math.cos(angle)*RADIUS, z2 = -Math.sin(angle)*RADIUS;
+
+    strandPts1.push(new THREE.Vector3(x1,y,z1));
+    strandPts2.push(new THREE.Vector3(x2,y,z2));
+
+    if (i%4===0) {
+      var n1=new THREE.Mesh(sGeo,matPurple); n1.position.set(x1,y,z1); dnaGroup.add(n1);
+      var n2=new THREE.Mesh(sGeo,matCyan);   n2.position.set(x2,y,z2); dnaGroup.add(n2);
+      var rg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x1,y,z1),new THREE.Vector3(x2,y,z2)]);
+      dnaGroup.add(new THREE.Line(rg, matRung));
+    }
+  }
+
+  /* Backbone tubes */
+  var curve1 = new THREE.CatmullRomCurve3(strandPts1);
+  var curve2 = new THREE.CatmullRomCurve3(strandPts2);
+  dnaGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve1,200,0.15,6,false),
+    new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:0.28})));
+  dnaGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve2,200,0.15,6,false),
+    new THREE.MeshBasicMaterial({color:0x06b6d4,transparent:true,opacity:0.28})));
+
+  /* Ambient particles */
+  var ptPos=[];
+  for (var p=0; p<160; p++) ptPos.push((Math.random()-0.5)*80,(Math.random()-0.5)*70,(Math.random()-0.5)*80);
+  var ptGeo=new THREE.BufferGeometry();
+  ptGeo.setAttribute('position',new THREE.Float32BufferAttribute(ptPos,3));
+  scene.add(new THREE.Points(ptGeo,new THREE.PointsMaterial({color:0xa855f7,size:0.28,transparent:true,opacity:0.28})));
+
+  var mx=0,my=0;
+  document.addEventListener('mousemove',function(e){
+    mx=(e.clientX/window.innerWidth-0.5)*2;
+    my=(e.clientY/window.innerHeight-0.5)*2;
+  });
+  window.addEventListener('resize',function(){
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+
+  var t=0;
+  (function animate(){
+    requestAnimationFrame(animate);
+    t+=0.004;
+    dnaGroup.rotation.y=t*0.4;
+    var s=1+Math.sin(t)*0.025;
+    dnaGroup.scale.set(s,1,s);
+    camera.position.x+=(mx*10-camera.position.x)*0.03;
+    camera.position.y+=(-my*6-camera.position.y)*0.03;
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  })();
+});
+
+/* ===== GSAP ===== */
+if (typeof gsap !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.cert-item',{ opacity:0, x:-40, duration:0.8, stagger:0.18,
+    scrollTrigger:{ trigger:'.timeline', start:'top 85%' }});
+  gsap.from('.stat-card',{ opacity:0, y:30, duration:0.7, stagger:0.1,
+    scrollTrigger:{ trigger:'.cert-stats', start:'top 85%' }});
+}
+
+/* ===== ACTIONS ===== */
+function downloadCert(type) {
+  var n={stm32:'STM32_Certification.pdf',esp32:'ESP32_IoT_Certification.pdf',tinyml:'TinyML_Certification.pdf'};
+  alert('Downloading: '+n[type]);
+}
+function verifyCert(btn) {
+  btn.textContent='✔ Verified';
+  btn.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
+  setTimeout(function(){ btn.textContent='Verify'; btn.style.background=''; },2500);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume | Foysal Ahmed Neloy</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <style>
+    body { background: var(--bg); }
+
+    .page-content {
+      max-width: 900px;
+      margin: 100px auto 80px;
+      padding: 0 20px;
+    }
+
+    .resume-wrapper {
+      padding: 40px;
+      background: rgba(10,10,14,0.72);
+      backdrop-filter: blur(22px);
+      border-radius: var(--radius);
+      border: var(--border);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(168,85,247,0.12);
+    }
+
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: var(--border);
+    }
+
+    .resume-name-block { display: flex; align-items: center; gap: 20px; }
+
+    .resume-photo {
+      width: 88px; height: 88px;
+      border-radius: 14px; object-fit: cover;
+      border: var(--border-accent); flex-shrink: 0;
+    }
+    .resume-photo-placeholder {
+      width: 88px; height: 88px; border-radius: 14px;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: bold; color: black;
+      flex-shrink: 0; border: var(--border-accent);
+    }
+
+    .resume-name {
+      font-size: 1.9rem; font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .resume-subtitle { opacity: 0.6; margin-top: 4px; font-size: 0.875rem; }
+
+    .resume-actions button {
+      margin-left: 10px; padding: 10px 16px;
+      border: var(--border); border-radius: 10px;
+      font-weight: 600; font-size: 0.875rem;
+      transition: var(--transition);
+      background: transparent; color: var(--text);
+    }
+    .btn-print { background: var(--gradient) !important; color: black !important; border: none !important; }
+    .resume-actions button:hover { transform: translateY(-2px); }
+
+    .resume-section { margin-top: 28px; }
+    .resume-section h2 {
+      font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: var(--border);
+    }
+    .resume-section p { opacity: 0.82; line-height: 1.7; font-size: 0.925rem; }
+
+    .exp-item {
+      padding: 14px 16px; border-radius: 10px;
+      border: var(--border);
+      background: rgba(255,255,255,0.025);
+      margin-bottom: 10px; transition: var(--transition);
+    }
+    .exp-item:hover { border: var(--border-accent); background: rgba(168,85,247,0.04); }
+    .exp-item h3 { font-size: 0.95rem; margin-bottom: 4px; }
+    .exp-item p  { font-size: 0.875rem; opacity: 0.7; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      display: inline-block; padding: 5px 12px;
+      border-radius: 8px; background: rgba(168,85,247,0.07);
+      border: var(--border); font-size: 0.8rem; color: var(--text);
+      transition: var(--transition);
+    }
+    .tag:hover { border: var(--border-accent); background: rgba(168,85,247,0.14); }
+
+    .contact-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+    .contact-row a {
+      font-size: 0.9rem; color: var(--cyan); text-decoration: none;
+      opacity: 0.85; border-bottom: 1px solid rgba(6,182,212,0.3);
+      transition: var(--transition);
+    }
+    .contact-row a:hover { opacity: 1; border-bottom-color: var(--cyan); }
+
+    @media print {
+      body { background: white; color: black; }
+      #bg-canvas, .navbar { display: none; }
+      .resume-wrapper { box-shadow: none; border: 1px solid #ddd; backdrop-filter: none; background: white; }
+      .tag { border: 1px solid #ccc; background: none; }
+    }
+    @media (max-width: 768px) {
+      .resume-header { flex-direction: column; gap: 16px; }
+      .resume-name-block { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<!-- 3D CANVAS — sits behind everything via z-index:0 in CSS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo"><span class="logo-box">FN</span> Foysal Ahmed Neloy</div>
+  <nav><ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#projects">Projects</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="certifications.html">Certifications</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<div class="page-content">
+  <div class="resume-wrapper">
+
+    <div class="resume-header">
+      <div class="resume-name-block">
+        <img src="../assets/images/profile.png" alt="Foysal Ahmed Neloy" class="resume-photo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+        <div class="resume-photo-placeholder" style="display:none;">FN</div>
+        <div>
+          <div class="resume-name">Foysal Ahmed Neloy</div>
+          <div class="resume-subtitle">Embedded Systems · Robotics · IoT · Frontend Developer</div>
+        </div>
+      </div>
+      <div class="resume-actions">
+        <button class="btn-print" onclick="window.print()">Print</button>
+        <button onclick="window.print()">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h2>Profile</h2>
+      <p>Computer Science student passionate about Embedded Systems, Robotics, and IoT development. Experienced in building real-world hardware-software integrated systems using ESP32, STM32, LoRa, and TinyML technologies.</p>
+    </div>
+
+    <div class="resume-section">
+      <h2>Projects & Experience</h2>
+      <div class="exp-item">
+        <h3>EMG Neuro-Rehabilitation System</h3>
+        <p>TinyML-based adaptive rehabilitation system using EMG signal processing on ESP32-S3.</p>
+        <div class="tag-row"><span class="tag">ESP32-S3</span><span class="tag">TinyML</span><span class="tag">Biomedical</span></div>
+      </div>
+      <div class="exp-item">
+        <h3>ESP32 Mosquito Detection System</h3>
+        <p>Computer vision-based mosquito detection with automated spraying mechanism.</p>
+        <div class="tag-row"><span class="tag">ESP32</span><span class="tag">Computer Vision</span><span class="tag">IoT</span></div>
+      </div>
+      <div class="exp-item">
+        <h3>Robotic Arm Trainer</h3>
+        <p>Arduino-based robotic arm with EEPROM recording and playback system.</p>
+        <div class="tag-row"><span class="tag">Arduino</span><span class="tag">Servo</span><span class="tag">Robotics</span></div>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h2>Skills</h2>
+      <div class="tag-row">
+        <span class="tag">C/C++</span><span class="tag">Python</span><span class="tag">ESP32</span>
+        <span class="tag">STM32</span><span class="tag">IoT</span><span class="tag">LoRa</span>
+        <span class="tag">TinyML</span><span class="tag">TensorFlow Lite</span>
+        <span class="tag">JavaScript</span><span class="tag">React</span>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h2>Education</h2>
+      <p>BSc in Computer Science &amp; Engineering<br/>Focus: Embedded Systems, Robotics, AI/ML</p>
+    </div>
+
+    <div class="resume-section">
+      <h2>Contact</h2>
+      <div class="contact-row">
+        <a href="mailto:your@email.com">your@email.com</a>
+        <a href="https://github.com/yourprofile" target="_blank">github.com/yourprofile</a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Three.js LAST so DOM is ready -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* ===== CURSOR ===== */
+(function () {
+  const cursor = document.querySelector('.cursor');
+  const trail  = document.querySelector('.cursor-trail');
+  if (!cursor || !trail) return;
+  let mx=0,my=0,tx=0,ty=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.transform=`translate(${mx-6}px,${my-6}px)`;
+  });
+  (function loop(){ tx+=(mx-tx)*0.15; ty+=(my-ty)*0.15;
+    trail.style.transform=`translate(${tx-15}px,${ty-15}px)`;
+    requestAnimationFrame(loop); })();
+})();
+
+/* ===== CIRCUIT BOARD BACKGROUND ===== */
+document.addEventListener('DOMContentLoaded', function () {
+  var canvas = document.getElementById('bg-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  var scene  = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 200);
+  camera.position.set(0, 12, 0);
+  camera.rotation.x = -Math.PI / 2;
+
+  /* Grid */
+  var grid = new THREE.GridHelper(100, 50, 0xa855f7, 0x06b6d4);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.2;
+  scene.add(grid);
+
+  /* Circuit traces */
+  var traces = [];
+  for (var i = 0; i < 40; i++) {
+    var pts = [];
+    var x = (Math.random()-0.5)*80;
+    var z = (Math.random()-0.5)*80;
+    pts.push(new THREE.Vector3(x, 0.02, z));
+    var steps = 3 + Math.floor(Math.random()*5);
+    for (var s = 0; s < steps; s++) {
+      if (Math.random() < 0.5) x += (Math.random()<0.5?1:-1)*(2+Math.floor(Math.random()*6));
+      else                      z += (Math.random()<0.5?1:-1)*(2+Math.floor(Math.random()*6));
+      pts.push(new THREE.Vector3(x, 0.02, z));
+    }
+    var geo  = new THREE.BufferGeometry().setFromPoints(pts);
+    var col  = Math.random() < 0.6 ? 0xa855f7 : 0x06b6d4;
+    var mat  = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.4 });
+    var line = new THREE.Line(geo, mat);
+    scene.add(line);
+    traces.push(line);
+  }
+
+  /* Junction nodes */
+  for (var j = 0; j < 80; j++) {
+    var ng   = new THREE.SphereGeometry(0.14, 6, 6);
+    var nc   = Math.random()<0.5 ? 0xa855f7 : 0x06b6d4;
+    var nm   = new THREE.MeshBasicMaterial({ color: nc });
+    var node = new THREE.Mesh(ng, nm);
+    node.position.set((Math.random()-0.5)*80, 0.06, (Math.random()-0.5)*80);
+    scene.add(node);
+  }
+
+  /* Pulsing vertical light pillars */
+  var pillars = [];
+  for (var p = 0; p < 8; p++) {
+    var ph = 8 + Math.random()*10;
+    var pg = new THREE.CylinderGeometry(0.05, 0.05, ph, 6);
+    var pm = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.25 });
+    var pmesh = new THREE.Mesh(pg, pm);
+    pmesh.position.set((Math.random()-0.5)*70, ph/2, (Math.random()-0.5)*70);
+    pmesh.userData.phase = Math.random()*Math.PI*2;
+    scene.add(pmesh);
+    pillars.push(pmesh);
+  }
+
+  var scrollY = 0;
+  window.addEventListener('scroll', function(){ scrollY = window.scrollY; });
+  window.addEventListener('resize', function(){
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  var t = 0;
+  (function animate() {
+    requestAnimationFrame(animate);
+    t += 0.003;
+    /* Infinite forward scroll */
+    grid.position.z = (t * 5) % 2;
+    camera.position.x = Math.sin(t*0.25) * 4;
+    camera.position.y = 12 + scrollY * 0.004;
+    /* Pulse pillars */
+    pillars.forEach(function(pm){ pm.material.opacity = 0.1 + 0.2*Math.sin(t*2 + pm.userData.phase); });
+    renderer.render(scene, camera);
+  })();
+});
+</script>
+</body>
+</html>
