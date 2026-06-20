@@ -234,7 +234,7 @@ document.querySelectorAll(".magnetic").forEach(btn => {
 /* ===================== EMAILJS ===================== */
 (function () {
   if (typeof emailjs !== "undefined") {
-    emailjs.init("YOUR_PUBLIC_KEY");
+    emailjs.init("uc3JbFcQH_46aHDpE");
   }
 })();
 
@@ -242,7 +242,7 @@ const form = document.getElementById("contact-form");
 if (form) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+    emailjs.sendForm("service_d38uoup", "template_scyzusf", this)
       .then(() => { alert("Message sent successfully!"); form.reset(); })
       .catch(() => { alert("Failed to send message."); });
   });
