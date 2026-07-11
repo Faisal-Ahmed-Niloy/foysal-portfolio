@@ -100,6 +100,14 @@
     }
     .contact-row a:hover { opacity: 1; border-bottom-color: var(--cyan); }
 
+    .exp-item a {
+      font-size: 0.9rem; color: var(--cyan); text-decoration: none;
+      opacity: 0.85; border-bottom: 1px solid rgba(6,182,212,0.3);
+      transition: var(--transition);
+    }
+    .exp-item a:hover { opacity: 1; border-bottom-color: var(--cyan); }
+
+
     @media print {
       body { background: white; color: black; }
       #bg-canvas, .navbar { display: none; }
@@ -144,37 +152,55 @@
         <div class="resume-photo-placeholder" style="display:none;">FN</div>
         <div>
           <div class="resume-name">Foysal Ahmed Neloy</div>
-          <div class="resume-subtitle">Embedded Systems · Robotics · IoT · Frontend Developer</div>
+          <div class="resume-subtitle">Student · Embedded Systems · Robotics · IoT · Frontend Developer</div>
         </div>
       </div>
       <div class="resume-actions">
         <button class="btn-print" onclick="window.print()">Print</button>
-        <button onclick="window.print()">Download PDF</button>
+        <button onclick="window.open('../assets/resume/Neloy_CV.pdf', '_blank')">Download PDF</button>
       </div>
     </div>
 
     <div class="resume-section">
-      <h2>Profile</h2>
+      <h2>About</h2>
       <p>Computer Science student passionate about Embedded Systems, Robotics, and IoT development. Experienced in building real-world hardware-software integrated systems using ESP32, STM32, LoRa, and TinyML technologies.</p>
     </div>
 
     <div class="resume-section">
       <h2>Projects & Experience</h2>
       <div class="exp-item">
-        <h3>EMG Neuro-Rehabilitation System</h3>
-        <p>TinyML-based adaptive rehabilitation system using EMG signal processing on ESP32-S3.</p>
-        <div class="tag-row"><span class="tag">ESP32-S3</span><span class="tag">TinyML</span><span class="tag">Biomedical</span></div>
+        <h3>GestureDraw: Gesture-Based Drawing System</h3>
+        <p>A tangible/embodied HCI system combining computer vision hand-gesture recognition with an ESP32-driven TFT display, rendering hand-tracked drawing output in real time over WebSocket.</p>
+        <div class="tag-row"><span class="tag">ESP32-S3</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">ILI9341</span><span class="tag">WebSocket</span></div>
       </div>
       <div class="exp-item">
-        <h3>ESP32 Mosquito Detection System</h3>
-        <p>Computer vision-based mosquito detection with automated spraying mechanism.</p>
-        <div class="tag-row"><span class="tag">ESP32</span><span class="tag">Computer Vision</span><span class="tag">IoT</span></div>
+        <h3>IoT Sensor Dashboard</h3>
+        <p>An IoT dashboard for real-time sensor data acquisition, visualization, and monitoring using an ESP32 microcontroller and a web-based interface.</p>
+        <div class="tag-row"><span class="tag">ESP32</span><span class="tag">PlatformIO</span><span class="tag">IoT</span><span class="tag">Python</span><span class="tag">EMG Sensor</span><span class="tag">WebSocket</span></div>
       </div>
       <div class="exp-item">
-        <h3>Robotic Arm Trainer</h3>
-        <p>Arduino-based robotic arm with EEPROM recording and playback system.</p>
-        <div class="tag-row"><span class="tag">Arduino</span><span class="tag">Servo</span><span class="tag">Robotics</span></div>
+        <h3>University Management System (CampusSuite)</h3>
+        <p>A full-stack university management platform built with an MVC architecture, handling student, course, and administrative record management with file upload support.</p>
+        <div class="tag-row"><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">MVC</span></div>
       </div>
+      <div class="exp-item">
+        <h3>Pharmacy Management System</h3>
+        <p>A desktop-based pharmacy management application for handling medicine inventory, sales, billing, and stock tracking with a relational database backend</p>
+        <div class="tag-row"><span class="tag">C#</span><span class="tag">MySQL</span><span class="tag">WinForms</span></div>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h2>Publications</h2>
+      <div class="exp-item">
+        <h3>RAPID: Robotic Arm Platform for IoT-Driven Disabilities Support</h3>
+        <p> 2025 IEEE International Women in Engineering Conference on Electrical and Computer Engineering (WIECON-ECE) | <a href="https://doi.org/10.1109/WIECON-ECE69386.2025.11526378" target="_blank">DOI: 10.1109/WIECONECE69386.2025.11526378</a></p>
+      </div>
+      <div class="exp-item">
+        <h3>Understanding Pesticide Effectiveness Through Transformer-Based Sentiment Analysis: A Comparative Study of BERT and RoBERTa</h3>
+        <p>  2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN) | <a href="https://doi.org/10.1109/QPAIN69676.2026.11545684" target="_blank">DOI: 10.1109/QPAIN69676.2026.11545684</a></p>
+      </div>
+
     </div>
 
     <div class="resume-section">
@@ -189,15 +215,17 @@
 
     <div class="resume-section">
       <h2>Education</h2>
-      <p>BSc in Computer Science &amp; Engineering<br/>Focus: Embedded Systems, Robotics, AI/ML</p>
+      <p>BSc. in Computer Science &amp; Engineering<br/>-> American International University Bangladesh [2022 - Present]<br/>    Focus: Embedded Systems, Robotics, AI/ML</p>
+      <br/>
+      <p>Higher Secondary Certifcate (HSC)<br/>-> Cambrian College [2021]</p>
     </div>
 
     <div class="resume-section">
       <h2>Contact</h2>
       <div class="contact-row">
-        <a href="mailto:your@email.com">your@email.com</a>
-        <a href="https://github.com/yourprofile" target="_blank">github.com/yourprofile</a>
-        <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+        <a href="mailto:foysalahmedneloy@gmail.com">foysalahmedneloy@gmail.com</a>
+        <a href="https://github.com/Faisal-Ahmed-Niloy" target="_blank">github.com/Faisal-Ahmed-Niloy</a>
+        <a href="https://linkedin.com/in/foysal-ahmed-neloy" target="_blank">linkedin.com/in/foysal-ahmed-neloy</a>
       </div>
     </div>
 
