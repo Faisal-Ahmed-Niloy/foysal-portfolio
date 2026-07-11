@@ -266,19 +266,51 @@ gsap.utils.toArray(".section").forEach(section => {
 const moreBtn = document.getElementById("moreBtn");
 const moreMenu = document.getElementById("moreMenu");
 
+// Make sure we can still click menu items even if pointer-events were disabled
+function openMoreMenu() {
+  if (!moreMenu) return;
+  // Ensure clickability even if CSS pointer-events gets overridden
+  moreMenu.style.pointerEvents = "auto";
+  moreMenu.classList.add("active");
+}
+
+function closeMoreMenu() {
+  if (!moreMenu) return;
+  moreMenu.classList.remove("active");
+  moreMenu.style.pointerEvents = "none";
+}
+
+
 if (moreBtn && moreMenu) {
   moreBtn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    moreMenu.classList.toggle("active");
+
+    // Toggle open/closed
+    if (moreMenu.classList.contains("active")) closeMoreMenu();
+    else openMoreMenu();
   });
 
+  // Close on outside click
   document.addEventListener("click", () => {
-    moreMenu.classList.remove("active");
+    closeMoreMenu();
   });
 
-  moreMenu.addEventListener("click", (e) => e.stopPropagation());
+  // Prevent clicks inside from closing it
+  moreMenu.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+
+  // Allow navigation while keeping menu from being immediately closed by document click
+  // (stopPropagation prevents the outer document handler from running)
+  moreMenu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      // Let the browser follow the link, but prevent the menu from closing first
+      e.stopPropagation();
+    });
+  });
 }
+
 
 /* ===================== SPLINE HOOK ===================== */
 function initSpline() {
