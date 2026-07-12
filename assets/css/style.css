@@ -307,7 +307,8 @@ html, body {
   align-items: center;
   gap: 8px;
   padding: 10px 24px;
-  background: linear-gradient(135deg, #3a7bd5, #3a6073); /* Blue/dark gradient */
+  /* background: linear-gradient(135deg, #3a7bd5, #3a6073); Blue/dark gradient */
+  background: var(--gradient);
   color: white;
   border: none;
   border-radius: 30px;
