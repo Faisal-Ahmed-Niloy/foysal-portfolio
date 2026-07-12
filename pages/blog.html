@@ -245,6 +245,39 @@
     requestAnimationFrame(loop); })();
 })();
 
+/* ===================== THEME SWITCHER ===================== */
+const themes = ["dark", "purple", "cyan", "light"];
+let themeIndex = 0;
+
+// Unified setTheme — saves to localStorage
+function setTheme(theme) {
+  const root = document.documentElement;
+
+  const map = {
+    dark:   { "--bg": "#0a0a0c", "--text": "#f3f4f6" },
+    purple: { "--bg": "#0b0014", "--text": "#f3f4f6", "--purple": "#a855f7" },
+    cyan:   { "--bg": "#001016", "--text": "#f3f4f6", "--cyan": "#06b6d4" },
+    light:  { "--bg": "#f3f4f6", "--text": "#0a0a0c" }
+  };
+
+  const vars = map[theme];
+  if (vars) {
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+  }
+
+  localStorage.setItem("theme", theme);
+}
+
+// Restore saved theme on load
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) setTheme(savedTheme);
+
+// Double-click to cycle themes
+document.addEventListener("dblclick", () => {
+  themeIndex = (themeIndex + 1) % themes.length;
+  setTheme(themes[themeIndex]);
+});
+
 /* ===== ICOSAHEDRON FIELD BACKGROUND ===== */
 (function () {
   if (typeof THREE === 'undefined') return;
