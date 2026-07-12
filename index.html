@@ -110,7 +110,7 @@
 <section id="about" class="section glass">
   <h2>About Me</h2>
 
-  <div class="about-container">
+  <div class="about-container" id="about-container">
 
     <div class="about-text">
       <p>
@@ -139,6 +139,26 @@
         </a>
         <div class="avatar-box" style="display:none;">FN</div>
       </div>
+    </div>
+
+    <!-- NEW: Expandable Video Wrapper -->
+    <div class="video-wrapper" id="videoWrapper">
+      <div class="video-container">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/uINilnFCKQ8?si=2ZaRYPDMOMz9eRwp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <!-- <video id="introVideo" controls poster="video-thumbnail.jpg">
+          <source src="https://www.youtube.com/watch?v=Cn9SmlfsYzk" type="video/mp4">
+          Your browser does not support the video tag.
+        </video> -->
+        <div class="video-title-overlay">Introducing Foysal Ahmed Neloy</div>
+      </div>
+    </div>
+
+    <!-- NEW: Pulsing Dropdown Button Container -->
+    <div class="toggle-btn-container">
+      <button id="videoToggleBtn" class="pulse-glow-btn">
+        <span id="btnText">Watch Intro Video</span>
+        <span id="btnArrow" class="arrow-down"></span>
+      </button>
     </div>
 
   </div>

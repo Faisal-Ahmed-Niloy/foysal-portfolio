@@ -213,7 +213,19 @@ html, body {
 }
 
 /* ===================== ABOUT ===================== */
-.about-container { display: flex; gap: 60px; align-items: center; }
+.about-container { 
+  display: flex; 
+  column-gap: 60px;  /* Keeps the horizontal spacing between text and photo */
+  row-gap: 0;        /* Prevents unprompted vertical gaps before expansion */
+  align-items: center; 
+  flex-wrap: wrap;   /* CRITICAL: Allows the video to drop down to a brand new row */
+  margin-bottom: 70px;
+}
+#about {
+  position: relative; /* CRITICAL: Serves as the anchor point for your absolute button */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-bottom: 50px; /* Gives structural breathing room at the bottom edge */
+}
 .about-text { flex: 1; line-height: 1.8; opacity: 0.85; }
 .about-text p + p { margin-top: 16px; }
 .about-visual { flex: 0 0 auto; display: flex; justify-content: center; align-items: center; }
@@ -229,6 +241,117 @@ html, body {
   align-items: center; justify-content: center;
   font-size: 2rem; font-weight: bold; color: black;
   border: var(--border-accent);
+}
+
+.video-wrapper {
+  width: 100%; /* CRITICAL: Forces this element to claim a full line, pushing it downstairs */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.4s ease, 
+              margin-top 0.5s ease;
+  margin-top: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* When the card is expanded via JS */
+#about.expanded .video-wrapper {
+  max-height: 500px; 
+  opacity: 1;
+  margin-top: 60px;    /* Leaves a comfortable gap right under your photo */
+  margin-bottom: 20px;
+}
+
+/* Video Container & Glow */
+.video-container {
+  position: relative;
+  width: 100%;
+  /* max-width: 640px; */
+  max-width: 560px; /* Adjust width as needed */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 210, 255, 0.3); /* Teal/blue glow */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-container video {
+  width: 100%;
+  display: block;
+}
+
+.video-title-overlay {
+  position: absolute;
+  bottom: 50px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* --- Pulsing Dropdown Button --- */
+.toggle-btn-container {
+  position: absolute;
+  bottom: -20px; /* Positions it overlapping the bottom border */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.pulse-glow-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #3a7bd5, #3a6073); /* Blue/dark gradient */
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 rgba(58, 123, 213, 0.7);
+  animation: pulseBtn 2s infinite;
+}
+
+/* Stop pulsing on hover or when expanded */
+.pulse-glow-btn:hover,
+#about.expanded .pulse-glow-btn {
+  animation: none;
+  background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+}
+
+/* Animated CSS Arrow */
+.arrow-down {
+  width: 0; 
+  height: 0; 
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid white;
+  transition: transform 0.3s ease;
+}
+
+#about.expanded .arrow-down {
+  transform: rotate(180deg); /* Flips the arrow upward when open */
+}
+
+/* Pulse Keyframes */
+@keyframes pulseBtn {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(0, 210, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 210, 255, 0);
+  }
 }
 
 /* ===================== CARD GRID — ZOOM POPUP + DIM SIBLINGS ===================== */

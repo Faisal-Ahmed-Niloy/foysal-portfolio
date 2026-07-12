@@ -128,6 +128,53 @@ if (!isMobile) {
   document.body.classList.add("mobile-mode");
 }
 
+// About Card
+
+document.addEventListener('DOMContentLoaded', () => {
+  const about = document.getElementById('about');
+  const toggleBtn = document.getElementById('videoToggleBtn');
+  const btnText = document.getElementById('btnText');
+  const introVideo = document.getElementById('introVideo');
+
+  // Function to open the video
+  function expandSection() {
+    about.classList.add('expanded');
+    btnText.textContent = "Collapse Video";
+    // Optional: introVideo.play(); // Auto-plays when opened if desired
+  }
+
+  // Function to close the video and pause it
+  function collapseSection() {
+    about.classList.remove('expanded');
+    btnText.textContent = "Watch Intro Video";
+    introVideo.pause(); 
+  }
+
+  // Handle Button Click Toggle
+  toggleBtn.addEventListener('click', (event) => {
+    event.stopPropagation(); // Prevents immediate close from the document listener below
+    
+    if (about.classList.contains('expanded')) {
+      collapseSection();
+    } else {
+      expandSection();
+    }
+  });
+
+  // Prevent internal clicks inside the card from closing it 
+  // (so clicking video controls or text doesn't shut it down)
+  about.addEventListener('click', (event) => {
+    event.stopPropagation();
+  });
+
+  // Global click listener: Collapses & pauses if user clicks anywhere OUTSIDE the card
+  document.addEventListener('click', () => {
+    collapseSection();
+  });
+});
+
+
+
 /* ===================== SCROLL: CAMERA + SCENE PARALLAX ===================== */
 let ticking = false;
 
